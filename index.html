@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Prompt Library</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>System Prompt Library</h1>
+      <p class="subtitle">Manage, search, and copy system prompts for LLMs</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Search prompts by title, content, or tags..." autocomplete="off">
+        <button id="clear-search" class="btn-icon" title="Clear search" style="display:none;">&times;</button>
+      </div>
+      <div class="toolbar-actions">
+        <select id="category-filter">
+          <option value="">All Categories</option>
+        </select>
+        <button id="btn-add" class="btn btn-primary">+ New Prompt</button>
+        <button id="btn-export" class="btn btn-secondary" title="Export all prompts">Export</button>
+        <button id="btn-import" class="btn btn-secondary" title="Import prompts">Import</button>
+        <input type="file" id="import-file" accept=".json" style="display:none;">
+      </div>
+    </div>
+
+    <div id="prompt-list" class="prompt-grid"></div>
+
+    <div id="empty-state" class="empty-state" style="display:none;">
+      <p>No prompts found.</p>
+      <button class="btn btn-primary" onclick="document.getElementById('btn-add').click()">Create your first prompt</button>
+    </div>
+
+    <!-- Modal for Add/Edit -->
+    <div id="modal-overlay" class="modal-overlay" style="display:none;">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 id="modal-title">New Prompt</h2>
+          <button id="modal-close" class="btn-icon">&times;</button>
+        </div>
+        <form id="prompt-form">
+          <input type="hidden" id="prompt-id">
+          <div class="form-group">
+            <label for="prompt-name">Title</label>
+            <input type="text" id="prompt-name" required placeholder="e.g. Code Reviewer">
+          </div>
+          <div class="form-group">
+            <label for="prompt-category">Category</label>
+            <input type="text" id="prompt-category" placeholder="e.g. Development, Writing, Analysis" list="category-suggestions">
+            <datalist id="category-suggestions"></datalist>
+          </div>
+          <div class="form-group">
+            <label for="prompt-tags">Tags <span class="hint">(comma-separated)</span></label>
+            <input type="text" id="prompt-tags" placeholder="e.g. code, review, python">
+          </div>
+          <div class="form-group">
+            <label for="prompt-content">System Prompt</label>
+            <textarea id="prompt-content" rows="10" required placeholder="You are a..."></textarea>
+            <div class="char-count"><span id="char-count">0</span> characters</div>
+          </div>
+          <div class="form-actions">
+            <button type="button" id="btn-cancel" class="btn btn-secondary">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast" style="display:none;"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
